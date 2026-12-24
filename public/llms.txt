@@ -1,0 +1,31 @@
+# Iffah Sayed — Data Analytics | Cybersecurity | Project Coordination
+
+> Official portfolio of Iffah Sayed, a BCA graduate specialising in Cybersecurity, Digital Forensics and Data Science with UAE experience in Sales & Project Coordination and Data Analytics.
+
+## Profile Summary
+- Name: Iffah Sayed
+- Location: United Arab Emirates
+- Email: iffahsayedco@gmail.com
+- LinkedIn: https://www.linkedin.com/in/iffahsayed
+- Resume PDF: /Iffah_Sayed_Resume.pdf
+
+## Experience
+- Sales & Project Coordinator — Skylight Printing & Graphics | UAE
+- Data Analyst Intern — Analyst International FZE | UAE
+
+## Key Projects
+- Project 01 — SalesInsight: AI-Powered Sales Forecasting & Business Intelligence System
+- Project 02 — Farm Hub: Agricultural Services & Digital Connectivity Platform
+- Project 03 — Credit Card Financial Analysis
+- Analyst UAE — UAE Corporate Platform & Analytical Environment Exposure
+
+## Routes
+- /
+- /data-analytics/
+- /cybersecurity/
+- /experience/
+- /web-development/
+- /web-development/analyst-uae/
+- /web-development/farm-hub/
+- /resume/
+- /contact/

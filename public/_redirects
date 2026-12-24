@@ -1,0 +1,26 @@
+# Cloudflare Pages Redirects
+/home / 301
+/web-developer /web-development/ 301
+/web-developer/ /web-development/ 301
+/developer /app-development/ 301
+/developer/ /app-development/ 301
+/app-developer /app-development/ 301
+/app-developer/ /app-development/ 301
+/code-store /tools/ 301
+/code-store/ /tools/ 301
+/tech-tools /tools/ 301
+/tech-tools/ /tools/ 301
+/client-work /web-development/ 301
+/client-work/ /web-development/ 301
+/photographer /#works 301
+/photographer/ /#works 301
+/projects/biodiversity-hotspot-explorer /biodiversity-hotspot-explorer/ 301
+/projects/biodiversity-hotspot-explorer/ /biodiversity-hotspot-explorer/ 301
+
+# Legacy Image & Asset Redirects
+/og.jpg /images/seo/bilal-salmani-og.webp 301
+/images/dark.webp /images/profile/bilal-salmani-hero.webp 301
+/images/light.webp /images/profile/bilal-salmani-portrait.webp 301
+/images/doors_tex_1.webp /images/ui/doors-texture-light.webp 301
+/images/doors_tex_2.webp /images/ui/doors-texture-dark.webp 301
+/images/biodiversity/* /images/projects/biodiversity/:splat 301

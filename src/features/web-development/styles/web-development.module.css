@@ -1,0 +1,20 @@
+/**
+ * Isolated styles for Web Development door feature.
+ */
+
+.webDevContainer {
+  position: relative;
+  width: 100%;
+}
+
+.metricBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  background: rgba(16, 185, 129, 0.1);
+  color: #34d399;
+}
+

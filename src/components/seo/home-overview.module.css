@@ -1,0 +1,526 @@
+.section {
+  position: relative;
+  padding: clamp(3rem, 5.5vw, 5rem) 0 clamp(4rem, 6.5vw, 5.5rem);
+  background: var(--background);
+  color: var(--foreground);
+  border-top: 1px solid rgba(var(--fg-rgb), 0.1);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+.header {
+  max-width: 52rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.eyebrow {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.title {
+  font-size: clamp(1.55rem, 3vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+}
+
+.lead {
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: rgba(var(--fg-rgb), 0.78);
+  max-width: 64ch;
+}
+
+.sectionTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.swipeHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(var(--fg-rgb), 0.55);
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .swipeHint {
+    display: none;
+  }
+}
+
+/* ---------- 4 Discipline Door Overview Cards ---------- */
+.grid {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.85rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  margin-inline: -1.25rem;
+  padding: 0.25rem 1.25rem 0.75rem;
+  scroll-padding-inline: 1.25rem;
+}
+
+.grid::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow-x: visible;
+    scroll-snap-type: none;
+    margin-inline: 0;
+    padding: 0;
+    gap: 1.15rem;
+  }
+}
+
+@media (min-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  flex: 0 0 80%;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  padding: 1.15rem 1.2rem;
+  border-radius: 1.25rem;
+  color: #f8fafc;
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 18px 36px -14px rgba(15, 23, 42, 0.28);
+  transition: transform 0.3s var(--e-soft), border-color 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(96, 165, 250, 0.5);
+}
+
+.cardBgImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.16);
+  filter: blur(18px) saturate(135%) brightness(0.62);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cardGlassScrim {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    160deg,
+    rgba(15, 23, 42, 0.62) 0%,
+    rgba(15, 23, 42, 0.78) 60%,
+    rgba(11, 17, 32, 0.9) 100%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.cardContent,
+.cardFooter {
+  position: relative;
+  z-index: 1;
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.cardMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cardIndex {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(248, 250, 252, 0.68);
+}
+
+.cardTag {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.22);
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  color: #dbeafe;
+  white-space: nowrap;
+}
+
+.cardTitle {
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+  color: #ffffff;
+  margin: 0.15rem 0 0;
+}
+
+.cardList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.34rem;
+  list-style: none;
+  margin-top: 0.35rem;
+  padding: 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.1;
+  padding: 0.25rem 0.56rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(248, 250, 252, 0.94);
+  white-space: nowrap;
+}
+
+.chipMore {
+  background: rgba(37, 99, 235, 0.26);
+  border-color: rgba(96, 165, 250, 0.45);
+  color: #dbeafe;
+  font-weight: 600;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+}
+
+.cardLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  color: #ffffff;
+  padding: 0.46rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.14);
+  transition: background 0.22s ease, color 0.22s ease;
+}
+
+.cardLink:hover {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+/* ---------- Corporate Surfaces (About, Interests, Skills, Projects, Certs) ---------- */
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+@media (min-width: 768px) {
+  .twoCol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.threeCol {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+@media (min-width: 768px) {
+  .threeCol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.surfaceCard {
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  border-radius: 1.25rem;
+  border: 1px solid rgba(var(--fg-rgb), 0.11);
+  background: var(--surface);
+  backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+:global(html[data-mode="dark"]) .surfaceCard {
+  background: rgba(17, 27, 46, 0.72);
+  border-color: rgba(148, 163, 184, 0.16);
+}
+
+.cardHeading {
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--foreground);
+}
+
+.bodyPara {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: rgba(var(--fg-rgb), 0.82);
+}
+
+.bulletList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.bulletList li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: rgba(var(--fg-rgb), 0.84);
+}
+
+.bulletList li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.52rem;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------- Skills Matrix ---------- */
+.skillList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.skillRow {
+  padding: 0.62rem 0.8rem;
+  border-radius: 0.8rem;
+  border: 1px solid rgba(var(--fg-rgb), 0.08);
+  background: rgba(var(--fg-rgb), 0.025);
+}
+
+.skillName {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.skillFocus {
+  display: block;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: rgba(var(--fg-rgb), 0.68);
+  margin-top: 0.12rem;
+}
+
+.strengthWrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.strengthPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--fg-rgb), 0.12);
+  background: var(--surface);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+/* ---------- Dedicated Project Section Grid ---------- */
+.dedicatedProjects {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.projectFeature {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.4rem;
+  padding: clamp(1.25rem, 2.5vw, 1.9rem);
+  border-radius: 1.35rem;
+  border: 1px solid rgba(var(--fg-rgb), 0.12);
+  background: var(--surface);
+  align-items: center;
+}
+
+:global(html[data-mode="dark"]) .projectFeature {
+  background: rgba(17, 27, 46, 0.76);
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+@media (min-width: 960px) {
+  .projectFeature {
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 2rem;
+  }
+}
+
+.projectMedia {
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(var(--fg-rgb), 0.12);
+  background: #0b1324;
+}
+
+.projectMedia img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.projectMediaCap {
+  padding: 0.55rem 0.88rem;
+  font-size: 0.75rem;
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.92);
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.techTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+
+.techTag {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--fg-rgb), 0.14);
+  background: rgba(var(--fg-rgb), 0.04);
+  color: var(--foreground);
+}
+
+.ctaBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: flex-start;
+  margin-top: 0.45rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.ctaBtn:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+/* ---------- Certifications Grid ---------- */
+.certCard {
+  padding: 1.05rem 1.2rem;
+  border-radius: 1.05rem;
+  border: 1px solid rgba(var(--fg-rgb), 0.11);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+:global(html[data-mode="dark"]) .certCard {
+  background: rgba(17, 27, 46, 0.72);
+  border-color: rgba(148, 163, 184, 0.16);
+}
+
+.certIssuer {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.certTitle {
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--foreground);
+}
